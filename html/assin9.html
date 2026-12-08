@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form9</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <form action="test.py" method="post">
+        <input type="hidden" name="s" value="first-time">
+        <div>
+            <label for="un">username</label>
+            <input class="center" type="text" name="username" id="un" required placeholder="all letters small">
+        </div>
+        <hr>
+        <div>
+            <label for="pw">password</label>
+            <input class="center" type="password" name="password" id="pw" placeholder="strong one ">
+        </div>
+        <hr>
+        <div>
+            <label for="num">phone number</label>
+            <input class="center" type="text" name="phonr-number" id="num" placeholder="the main number">
+        </div>
+        <hr>
+        <div>
+            <label for="mail">Email</label>
+            <input class="center" type="email" name="email" id="mail" required placeholder="your own not work">
+        </div>
+        <hr>
+        <div>
+            <label for="sub">subject</label>
+            <input class="center" type="text" name="subject" id="sub" placeholder="the problem">
+        </div>
+        <hr>
+        <input type="submit" value="send data">
+        <input type="reset" value="empty form">
+    </form>
+
+</body>
+
+</html>

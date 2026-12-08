@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHaven — Modern Book Store</title>
+  <style>
+    :root {
+      --bg-page: #f7f4ef;
+      --bg-card: #ffffff;
+      --ink-main: #1f242d;
+      --ink-muted: #5c6573;
+      --accent: #5b46b8;
+      --accent-dark: #433194;
+      --highlight: #f5b700;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(31, 36, 45, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(31, 36, 45, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--highlight);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--highlight);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cart-badge {
+      background: var(--highlight);
+      color: var(--ink-main);
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-badge:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 1.3rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #232946 0%, #3f378c 55%, #6b48b8 100%);
+      color: #fff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--highlight);
+      color: var(--ink-main);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e0a800;
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(31, 36, 45, 0.13);
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .book-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .book-author {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .book-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+
+    /* Info Box */
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .info-box h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.3rem;
+    }
+
+    .info-box p {
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink-main);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      margin-top: 2rem;
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Mobile Menu */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--ink-main);
+        flex-direction: column;
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">Book<span>Haven</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#books" onclick="closeMenu()">Books</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-badge" id="cartBtn" onclick="showCartInfo()">
+          🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <h1>Curated Books for Curious Minds</h1>
+      <p>Clean classics, modern tech, and unforgettable stories—picked for readers who care about craft.</p>
+      <a href="#books" class="btn-primary">Explore Collection</a>
+    </div>
+  </section>
+
+  <section class="section" id="books">
+    <div class="section-header">
+      <h2>Featured Books</h2>
+      <p>Click "Add to Cart" to test the interactive counter</p>
+    </div>
+
+    <div class="books-grid">
+      <article class="book-card">
+        <img
+          class="book-cover"
+          alt="Clean Architecture cover"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'><rect width='100%25' height='100%25' fill='%232b2d42'/><text x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23edf2f4' font-family='sans-serif' font-size='24' font-weight='bold'>Clean Code</text><text x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5b700' font-family='sans-serif' font-size='15'>SOFTWARE CRAFT</text></svg>"
+        />
+        <div>
+          <h3 class="book-title">Clean Code Essentials</h3>
+          <p class="book-author">Robert C. Martin</p>
+        </div>
+        <div class="book-footer">
+          <span class="book-price">$24.00</span>
+          <button class="btn-add" onclick="addToCart('Clean Code Essentials', 24)">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img
+          class="book-cover"
+          alt="Operating Systems cover"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'><rect width='100%25' height='100%25' fill='%231d3557'/><text x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23f1faee' font-family='sans-serif' font-size='24' font-weight='bold'>OS Internals</text><text x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' fill='%23a8dadc' font-family='sans-serif' font-size='15'>SYSTEMS &amp; KERNEL</text></svg>"
+        />
+        <div>
+          <h3 class="book-title">Operating System Internals</h3>
+          <p class="book-author">Andrew S. Tanenbaum</p>
+        </div>
+        <div class="book-footer">
+          <span class="book-price">$29.50</span>
+          <button class="btn-add" onclick="addToCart('Operating System Internals', 29.5)">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img
+          class="book-cover"
+          alt="Deep Work cover"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'><rect width='100%25' height='100%25' fill='%234a2c6d'/><text x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='24' font-weight='bold'>Deep Focus</text><text x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffd166' font-family='sans-serif' font-size='15'>PRODUCTIVITY</text></svg>"
+        />
+        <div>
+          <h3 class="book-title">Deep Focus Habits</h3>
+          <p class="book-author">Cal Newport</p>
+        </div>
+        <div class="book-footer">
+          <span class="book-price">$17.99</span>
+          <button class="btn-add" onclick="addToCart('Deep Focus Habits', 17.99)">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img
+          class="book-cover"
+          alt="The Pragmatic Reader cover"
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'><rect width='100%25' height='100%25' fill='%231b4332'/><text x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23d8f3dc' font-family='sans-serif' font-size='24' font-weight='bold'>Pragmatic Mind</text><text x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' fill='%2395d5b2' font-family='sans-serif' font-size='15'>PROBLEM SOLVING</text></svg>"
+        />
+        <div>
+          <h3 class="book-title">The Pragmatic Problem Solver</h3>
+          <p class="book-author">David Thomas</p>
+        </div>
+        <div class="book-footer">
+          <span class="book-price">$21.00</span>
+          <button class="btn-add" onclick="addToCart('The Pragmatic Problem Solver', 21)">Add to Cart</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="info-box">
+      <div>
+        <h3>Why BookHaven?</h3>
+        <p>
+          Designed as a clean, fast static storefront layout with CSS variables, responsive grid cards,
+          and zero heavy dependencies.
+        </p>
+      </div>
+      <div>
+        <h3>Next Step Ideas</h3>
+        <p>
+          Hook this card grid to a JSON file or localStorage cart drawer to turn it into a complete
+          front-end practice project.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BookHaven — Built for clean front-end practice.</p>
+  </footer>
+
+  <script>
+    let cartItems = [];
+
+    function addToCart(title, price) {
+      cartItems.push({ title, price });
+      document.getElementById('cartCount').textContent = cartItems.length;
+    }
+
+    function showCartInfo() {
+      if (cartItems.length === 0) {
+        alert('Your cart is currently empty.');
+        return;
+      }
+      const total = cartItems.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+      const list = cartItems.map(item => `• ${item.title} ($${item.price.toFixed(2)})`).join('\n');
+      alert(`Items in Cart (${cartItems.length}):\n${list}\n\nTotal: $${total}`);
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

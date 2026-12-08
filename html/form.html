@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>log in</title>
+    <style>
+        body {
+            background-color: gray;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Log in</h1>
+    <form method="post">
+        <div>
+            <label for="username">USERNAME</label><br>
+            <input type="text" id="username" required autofocus placeholder="Username"><br />
+        </div>
+        <div>
+            <label for="password">PASSWORD</label><br>
+            <input type="password" id="password" required placeholder="Password" min="8" max="16"><br />
+        </div>
+        <div>
+            <label for="email">EMAIL</label><br>
+            <input type="email" id="email" required placeholder="Email"><br />
+        </div>
+        <div>
+            <label for="code">code</label>
+            <select name="code" id="code">
+                <option value="html">html</option>
+                <option value="css">css</option>
+                <option value="java-script">java script</option>
+                <option value="Cpp">C++</option>
+            </select>
+        </div>
+        <br />
+        <input type="submit" value="log in">
+    </form>
+</body>
+
+</html>

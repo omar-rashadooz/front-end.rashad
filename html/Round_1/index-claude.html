@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>رَفّ — متجر كتب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E9EDF2;
+      --surface: #F7F9FB;
+      --ink: #17233F;
+      --muted: #56627A;
+      --line: #C9D1DD;
+      --wood: #8A5A3B;
+      --wood2: #6B4128;
+      --accent: #1F6F78;
+      --on: #fff;
+      --glow: rgba(23, 35, 63, .18)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121A2C;
+        --surface: #1B2540;
+        --ink: #E8ECF5;
+        --muted: #A3AEC6;
+        --line: #2E3A5A;
+        --wood: #6B4128;
+        --wood2: #4A2C1A;
+        --accent: #5CC0C9;
+        --on: #0E1A2B;
+        --glow: rgba(0, 0, 0, .5)
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121A2C;
+      --surface: #1B2540;
+      --ink: #E8ECF5;
+      --muted: #A3AEC6;
+      --line: #2E3A5A;
+      --wood: #6B4128;
+      --wood2: #4A2C1A;
+      --accent: #5CC0C9;
+      --on: #0E1A2B;
+      --glow: rgba(0, 0, 0, .5)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.8 "Noto Naskh Arabic", Tahoma, serif;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px)
+    }
+
+    h1,
+    h2,
+    h3,
+    button,
+    select,
+    .price {
+      font-family: "Reem Kufi", "Noto Naskh Arabic", Tahoma, sans-serif
+    }
+
+    button,
+    select {
+      font-size: 15px;
+      color: inherit;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 clamp(16px, 4vw, 48px)
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      font: 700 32px "Reem Kufi", sans-serif;
+      margin: 0
+    }
+
+    .brand small {
+      font: 400 14px "Noto Naskh Arabic", serif;
+      color: var(--muted);
+      margin-inline-start: 10px
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+      margin-inline-start: auto;
+      flex-wrap: wrap
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 6px 16px
+    }
+
+    .pill b {
+      display: inline-block;
+      min-width: 22px;
+      margin-inline-start: 6px;
+      background: var(--accent);
+      color: var(--on);
+      border-radius: 999px;
+      text-align: center;
+      font-weight: 500
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: clamp(10px, 3vw, 30px) 0 18px
+    }
+
+    h1 {
+      font-size: clamp(36px, 6.5vw, 70px);
+      line-height: 1.2;
+      margin: 0
+    }
+
+    .top p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 50ch
+    }
+
+    .today {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      max-width: 240px;
+      text-align: start;
+      width: 100%
+    }
+
+    .today small {
+      color: var(--muted);
+      display: block
+    }
+
+    .today button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-weight: 700;
+      font-size: 20px;
+      text-align: start;
+      text-decoration: underline;
+      text-underline-offset: 5px
+    }
+
+    .bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px
+    }
+
+    .bar input {
+      flex: 1;
+      min-width: 190px;
+      max-width: 380px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 16px "Noto Naskh Arabic", serif
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: none;
+      border-radius: 999px;
+      padding: 2px 14px
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink)
+    }
+
+    select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px
+    }
+
+    .shelf {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 44px 14px 0;
+      min-height: 360px;
+      border-bottom: 16px solid var(--wood);
+      box-shadow: 0 14px 0 -2px var(--wood2);
+      scrollbar-width: thin
+    }
+
+    .spine {
+      flex: none;
+      position: relative;
+      border: 0;
+      border-radius: 3px 3px 1px 1px;
+      padding: 34px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: inset -4px 0 0 rgba(255, 255, 255, .2), inset 3px 0 0 rgba(0, 0, 0, .22)
+    }
+
+    .spine::before,
+    .spine::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: 6px;
+      background: rgba(255, 255, 255, .35)
+    }
+
+    .spine::before {
+      top: 12px
+    }
+
+    .spine::after {
+      bottom: 12px
+    }
+
+    .spine span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 100%;
+      font-size: 19px
+    }
+
+    .spine:hover {
+      transform: translateY(-12px)
+    }
+
+    .spine[aria-current="true"] {
+      transform: translateY(-38px);
+      box-shadow: inset -4px 0 0 rgba(255, 255, 255, .2), inset 3px 0 0 rgba(0, 0, 0, .22), 0 0 0 3px var(--accent)
+    }
+
+    .spine i {
+      position: absolute;
+      top: -8px;
+      inset-inline-end: 3px;
+      font-style: normal;
+      color: #FFD166;
+      font-size: 16px;
+      text-shadow: 0 1px 2px #0006
+    }
+
+    .drop {
+      animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(130%);
+        opacity: 0
+      }
+    }
+
+    .empty {
+      padding: 50px 16px;
+      color: var(--muted)
+    }
+
+    .detail {
+      margin: 36px 0 20px
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: clamp(18px, 4vw, 46px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(18px, 3vw, 34px)
+    }
+
+    .cover {
+      aspect-ratio: 2/3;
+      border-radius: 4px 10px 10px 4px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      font-family: "Reem Kufi", sans-serif;
+      box-shadow: inset 8px 0 0 rgba(0, 0, 0, .22), 10px 14px 28px var(--glow);
+      transition: transform .4s;
+      transform: perspective(700px) rotateY(0)
+    }
+
+    .cover:hover {
+      transform: perspective(700px) rotateY(-14deg)
+    }
+
+    .cover b {
+      font-size: 24px;
+      line-height: 1.3
+    }
+
+    .cover small {
+      font-size: 14px;
+      opacity: .92
+    }
+
+    .card h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      margin: 0;
+      line-height: 1.3
+    }
+
+    .meta {
+      color: var(--muted);
+      margin: 2px 0 12px
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      max-width: 60ch
+    }
+
+    .buy {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 700
+    }
+
+    .add {
+      background: var(--accent);
+      color: var(--on);
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 26px;
+      font-weight: 700;
+      font-size: 17px
+    }
+
+    .add:active {
+      transform: scale(.97)
+    }
+
+    .fav {
+      border: 1px solid var(--line);
+      background: none;
+      border-radius: 10px;
+      padding: 9px 16px
+    }
+
+    .fav[aria-pressed="true"] {
+      border-color: #E0A800;
+      color: #B98600
+    }
+
+    .like {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted)
+    }
+
+    .like button {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      margin-inline-end: 14px;
+      padding: 0;
+      color: var(--ink)
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 30, .45);
+      z-index: 15;
+      display: none
+    }
+
+    .scrim.on {
+      display: block
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(410px, 100%);
+      background: var(--surface);
+      border-inline-end: 1px solid var(--line);
+      transform: translateX(-103%);
+      transition: transform .3s;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px))
+    }
+
+    .drawer.open {
+      transform: none
+    }
+
+    .drawer h2 {
+      margin: 0 0 6px;
+      font-size: 26px
+    }
+
+    .close {
+      align-self: flex-start;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      padding: 0
+    }
+
+    .ship {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 4px 0 8px
+    }
+
+    .meter {
+      height: 8px;
+      background: var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-bottom: 6px
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+      transition: width .35s
+    }
+
+    .items {
+      flex: 1;
+      overflow: auto
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .q {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .q button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: none
+    }
+
+    .sum {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0 4px
+    }
+
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      width: min(420px, 92vw);
+      padding: 24px
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 15, 30, .55)
+    }
+
+    dialog h2 {
+      margin: 0 0 10px
+    }
+
+    dialog label {
+      display: block;
+      margin: 10px 0 2px;
+      font-size: 15px
+    }
+
+    dialog input,
+    dialog textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px "Noto Naskh Arabic", serif
+    }
+
+    .err {
+      color: #C0392B;
+      font-size: 14px;
+      min-height: 20px;
+      margin: 6px 0
+    }
+
+    .acts {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .ghost {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 20px
+    }
+
+    .toast {
+      position: fixed;
+      inset-inline: 0;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      margin: auto;
+      width: max-content;
+      max-width: 90%;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 22px;
+      border-radius: 999px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s
+    }
+
+    .toast.on {
+      opacity: 1
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 10px 16px 40px;
+      font-size: 15px
+    }
+
+    @media (max-width:660px) {
+      .top {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        grid-template-columns: 1fr
+      }
+
+      .cover {
+        max-width: 170px
+      }
+
+      .spine span {
+        font-size: 17px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h2 class="brand">رَفّ<small>متجر كتب</small></h2>
+      <div class="tools">
+        <button class="pill" id="theme" aria-label="تبديل الوضع الليلي">الوضع</button>
+        <button class="pill" id="cartbtn" aria-label="فتح السلة">السلة<b id="count">0</b></button>
+      </div>
+    </header>
+
+    <section class="top">
+      <div>
+        <h1>اسحب كتابك من الرف</h1>
+        <p>ستة عشر كتابًا مختارًا بعناية. اضغط على أي كعب لتقرأ نبذته وتضيفه إلى سلتك.</p>
+      </div>
+      <div class="today"><small>كتاب اليوم</small><button id="today"></button></div>
+    </section>
+
+    <div class="bar">
+      <input id="q" type="search" placeholder="ابحث بعنوان الكتاب أو اسم المؤلف" aria-label="بحث">
+      <select id="sort" aria-label="الترتيب">
+        <option value="shelf">ترتيب الرف</option>
+        <option value="low">الأقل سعرًا</option>
+        <option value="high">الأعلى سعرًا</option>
+        <option value="az">العنوان أبجديًا</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="التصنيفات" style="margin-bottom:12px"></div>
+
+    <div class="shelf" id="shelf" role="list"></div>
+    <section class="detail" id="detail" aria-live="polite"></section>
+    <footer>رَفّ — متجر تجريبي، الطلبات لا تُرسل فعليًا.</footer>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="سلة الشراء" aria-hidden="true">
+    <button class="close" id="close">إغلاق</button>
+    <h2>سلتك</h2>
+    <div class="ship" id="ship"></div>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="items" id="items"></div>
+    <div class="sum"><span>الكتب</span><span id="sub">$0</span></div>
+    <div class="sum"><span>الشحن</span><span id="shipc">$0</span></div>
+    <div class="sum"><b>المجموع</b><b class="price" id="total" style="font-size:24px">$0</b></div>
+    <button class="add" id="checkout">إتمام الطلب</button>
+  </aside>
+
+  <dialog id="dlg">
+    <form method="dialog" id="form" novalidate>
+      <h2 id="dtitle">بيانات التوصيل</h2>
+      <div id="fields">
+        <label for="nm">الاسم</label><input id="nm" autocomplete="name">
+        <label for="ad">العنوان</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea>
+        <div class="err" id="err" role="alert"></div>
+      </div>
+      <div class="acts"><button type="button" class="add" id="confirm">تأكيد الطلب</button><button type="button"
+          class="ghost" id="cancel">رجوع</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const BOOKS = [
+      { id: 1, t: "ثلاثية غرناطة", a: "رضوى عاشور", g: "رواية", p: 18, c: "#9C3D54", w: 62, h: 300, d: "ثلاثة أجيال من أسرة أندلسية تعيش سقوط غرناطة وما بعده، برواية دافئة عن الفقد والتمسك بالهوية." },
+      { id: 2, t: "مئة عام من العزلة", a: "غابرييل غارسيا ماركيز", g: "رواية", p: 16, c: "#B7791F", w: 66, h: 310, d: "تاريخ عائلة بوينديا في قرية ماكوندو، حيث يختلط الواقع بالسحر في ملحمة عن الزمن والتكرار." },
+      { id: 3, t: "موسم الهجرة إلى الشمال", a: "الطيب صالح", g: "رواية", p: 12, c: "#1F6F78", w: 48, h: 260, d: "عائد من أوروبا إلى قريته على النيل يلتقي رجلًا غامضًا، فتنكشف قصة صدام بين عالمين." },
+      { id: 4, t: "الأيام", a: "طه حسين", g: "فكر وتاريخ", p: 11, c: "#3A5A8C", w: 44, h: 240, d: "سيرة ذاتية لصبي كفيف من قرية في الصعيد حتى جامعة باريس، مكتوبة بلغة صافية وصادقة." },
+      { id: 5, t: "أولاد حارتنا", a: "نجيب محفوظ", g: "رواية", p: 13, c: "#5E4B8B", w: 56, h: 285, d: "حكاية حارة واحدة عبر أجيال، تتخذ من رموزها مرآة لسؤال العدل والسلطة والإنسان." },
+      { id: 6, t: "رجال في الشمس", a: "غسان كنفاني", g: "رواية", p: 9, c: "#C4572B", w: 40, h: 225, d: "ثلاثة رجال يحاولون عبور الصحراء بحثًا عن عمل، في رواية قصيرة عن الشتات والصمت." },
+      { id: 7, t: "مقدمة ابن خلدون", a: "ابن خلدون", g: "فكر وتاريخ", p: 22, c: "#2F5D3A", w: 74, h: 320, d: "النص المؤسس لعلم العمران والاجتماع، يبحث في قيام الدول وسقوطها وأثر العصبية والاقتصاد." },
+      { id: 8, t: "كليلة ودمنة", a: "ابن المقفع", g: "فكر وتاريخ", p: 10, c: "#A8872B", w: 46, h: 250, d: "حكايات على ألسنة الحيوان تحمل نصائح في الحكم والصداقة والحذر، من عيون الأدب العربي." },
+      { id: 9, t: "الأمير الصغير", a: "أنطوان دو سانت إكزوبيري", g: "رواية", p: 8, c: "#2C7FB8", w: 38, h: 215, d: "طفل قادم من كوكب صغير يعلّم الكبار أن الأشياء المهمة حقًا لا تُرى بالعين." },
+      { id: 10, t: "تاريخ موجز للزمن", a: "ستيفن هوكينغ", g: "علوم", p: 15, c: "#243B6B", w: 54, h: 275, d: "من الانفجار العظيم إلى الثقوب السوداء، شرح مبسط لأفكار الكون الكبرى دون معادلات ثقيلة." },
+      { id: 11, t: "العادات الذرية", a: "جيمس كلير", g: "تطوير الذات", p: 17, c: "#D08A1E", w: 58, h: 290, d: "طريقة عملية لبناء عادات صغيرة تتراكم، وترك العادات التي تستهلك وقتك." },
+      { id: 12, t: "عزازيل", a: "يوسف زيدان", g: "رواية", p: 14, c: "#7A2E2E", w: 52, h: 270, d: "مخطوطات راهب في القرن الخامس، تروي رحلته بين الإسكندرية وأنطاكية وأسئلته مع الإيمان والشك." },
+      { id: 13, t: "ذاكرة الجسد", a: "أحلام مستغانمي", g: "رواية", p: 12, c: "#8E3B7A", w: 50, h: 255, d: "رسام جزائري فقد ذراعه في الحرب يكتب لامرأة أحبها، فتتشابك الذاكرة الشخصية بذاكرة الوطن." },
+      { id: 14, t: "الإنسان يبحث عن المعنى", a: "فيكتور فرانكل", g: "تطوير الذات", p: 10, c: "#3F7D6E", w: 42, h: 235, d: "طبيب نفسي يروي تجربته في معسكرات الاعتقال، ويشرح كيف يمنح البحث عن معنى قوة للاستمرار." },
+      { id: 15, t: "سابينز: تاريخ موجز للجنس البشري", a: "يوفال نوح هراري", g: "فكر وتاريخ", p: 19, c: "#C0652B", w: 68, h: 305, d: "جولة سريعة في تاريخ البشرية منذ الصيادين الأوائل حتى اليوم، وكيف صنعت القصص المشتركة حضاراتنا." },
+      { id: 16, t: "اللص والكلاب", a: "نجيب محفوظ", g: "رواية", p: 9, c: "#2A4F6B", w: 38, h: 220, d: "لص يخرج من السجن مصمّمًا على الانتقام ممن خانوه، فيطارده شعوره بالخذلان في ليل القاهرة." }
+    ];
+    const FREE = 50, SHIP = 5, $ = s => document.querySelector(s), money = n => "$" + n;
+    let cat = "الكل", term = "", sort = "shelf", sel = null, cart = {}, fav = new Set();
+    try {
+      cart = JSON.parse(localStorage.getItem("raff-cart") || "{}"); fav = new Set(JSON.parse(localStorage.getItem("raff-fav") || "[]"));
+      const th = localStorage.getItem("raff-theme"); if (th) document.documentElement.dataset.theme = th
+    } catch (e) { }
+    const save = () => { try { localStorage.setItem("raff-cart", JSON.stringify(cart)); localStorage.setItem("raff-fav", JSON.stringify([...fav])) } catch (e) { } };
+    const byId = id => BOOKS.find(b => b.id == id);
+
+    const cats = ["الكل", "المفضلة", ...new Set(BOOKS.map(b => b.g))];
+    $("#chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === "الكل"}" data-c="${c}">${c}</button>`).join("");
+    $("#chips").onclick = e => {
+      const c = e.target.dataset.c; if (!c) return; cat = c;
+      document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === c)); shelf(false)
+    };
+    $("#q").oninput = e => { term = e.target.value.trim(); shelf(false) };
+    $("#sort").onchange = e => { sort = e.target.value; shelf(false) };
+
+    function shelf(first) {
+      let l = BOOKS.filter(b => (cat === "الكل" || (cat === "المفضلة" ? fav.has(b.id) : b.g === cat)) && (!term || (b.t + b.a).includes(term)));
+      if (sort === "low") l.sort((x, y) => x.p - y.p); else if (sort === "high") l.sort((x, y) => y.p - x.p); else if (sort === "az") l.sort((x, y) => x.t.localeCompare(y.t, "ar"));
+      $("#shelf").innerHTML = l.length ? l.map((b, i) => `<button class="spine ${first ? "drop" : ""}" role="listitem" data-id="${b.id}" aria-current="${sel === b.id}" aria-label="${b.t}، ${b.a}"
+    style="background:${b.c};width:${b.w}px;height:${b.h}px;animation-delay:${i * 60}ms">${fav.has(b.id) ? "<i>★</i>" : ""}<span>${b.t}</span></button>`).join("")
+        : `<div class="empty">${cat === "المفضلة" ? "لم تضف أي كتاب إلى المفضلة بعد. افتح كتابًا واضغط «أضف إلى المفضلة»." : "لا توجد نتائج. جرّب كلمة أقصر أو اختر «الكل»."}</div>`;
+    }
+    function open_(id, scroll) { sel = id; shelf(false); detail(); if (scroll) $("#detail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "nearest" }) }
+    $("#shelf").onclick = e => { const s = e.target.closest(".spine"); if (s) open_(+s.dataset.id, true) };
+
+    function detail() {
+      const b = byId(sel); if (!b) { $("#detail").innerHTML = ""; return }
+      const sim = BOOKS.filter(x => x.g === b.g && x.id !== b.id).slice(0, 4);
+      $("#detail").innerHTML = `<div class="card"><div class="cover" style="background:${b.c}"><b>${b.t}</b><small>${b.a}</small></div>
+  <div><h2>${b.t}</h2><div class="meta">${b.a} — ${b.g}</div><p>${b.d}</p>
+  <div class="buy"><span class="price">${money(b.p)}</span><button class="add" data-add="${b.id}">أضف إلى السلة</button>
+  <button class="fav" data-fav="${b.id}" aria-pressed="${fav.has(b.id)}">${fav.has(b.id) ? "★ في المفضلة" : "☆ أضف إلى المفضلة"}</button></div>
+  ${sim.length ? `<div class="like">كتب مشابهة: ${sim.map(s => `<button data-open="${s.id}">${s.t}</button>`).join("")}</div>` : ""}</div></div>`;
+    }
+    $("#detail").onclick = e => {
+      const d = e.target.dataset;
+      if (d.add) { cart[d.add] = (cart[d.add] || 0) + 1; save(); drawCart(); toast("أُضيف «" + byId(d.add).t + "» إلى السلة") }
+      else if (d.fav) { const i = +d.fav; fav.has(i) ? fav.delete(i) : fav.add(i); save(); detail(); shelf(false) }
+      else if (d.open) open_(+d.open, true)
+    };
+
+    const tb = byId(1 + Math.floor(Date.now() / 864e5) % BOOKS.length);
+    $("#today").textContent = tb.t; $("#today").onclick = () => open_(tb.id, true);
+
+    function drawCart() {
+      const ids = Object.keys(cart); let sub = 0, n = 0;
+      $("#items").innerHTML = ids.length ? ids.map(id => {
+        const b = byId(id), q = cart[id]; sub += b.p * q; n += q;
+        return `<div class="row"><div><b>${b.t}</b><div class="meta" style="margin:0">${b.a}</div></div><div class="price" style="font-size:20px">${money(b.p * q)}</div>
+    <div class="q"><button data-m="-" data-id="${id}" aria-label="إنقاص">−</button><span>${q}</span><button data-m="+" data-id="${id}" aria-label="زيادة">+</button></div></div>`
+      }).join("")
+        : '<div class="empty">السلة فارغة. اختر كتابًا من الرف وأضفه هنا.</div>';
+      const sh = sub === 0 || sub >= FREE ? 0 : SHIP;
+      $("#sub").textContent = money(sub); $("#shipc").textContent = sub >= FREE ? "مجاني" : money(sh); $("#total").textContent = money(sub + sh); $("#count").textContent = n;
+      $("#meter").style.width = Math.min(100, sub / FREE * 100) + "%";
+      $("#ship").textContent = sub === 0 ? "الشحن مجاني للطلبات من " + money(FREE) : sub >= FREE ? "طلبك مؤهل للشحن المجاني" : "أضف " + money(FREE - sub) + " ليصبح الشحن مجانيًا";
+    }
+    $("#items").onclick = e => { const id = e.target.dataset.id; if (!id) return; cart[id] += e.target.dataset.m === "+" ? 1 : -1; if (cart[id] < 1) delete cart[id]; save(); drawCart() };
+    function drawer(o) { $("#drawer").classList.toggle("open", o); $("#scrim").classList.toggle("on", o); $("#drawer").setAttribute("aria-hidden", !o); if (o) $("#close").focus() }
+    $("#cartbtn").onclick = () => drawer(true); $("#close").onclick = $("#scrim").onclick = () => drawer(false);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") drawer(false) });
+
+    $("#checkout").onclick = () => { if (!Object.keys(cart).length) { toast("أضف كتابًا واحدًا على الأقل أولًا"); return } $("#err").textContent = ""; $("#dlg").showModal() };
+    $("#cancel").onclick = () => $("#dlg").close();
+    $("#confirm").onclick = () => {
+      if (!$("#nm").value.trim() || $("#ad").value.trim().length < 6) { $("#err").textContent = "اكتب اسمك وعنوانًا كاملًا للتوصيل."; return }
+      const no = "RF-" + Math.floor(1e4 + Math.random() * 9e4);
+      cart = {}; save(); drawCart(); $("#dlg").close(); drawer(false); $("#nm").value = $("#ad").value = ""; toast("تم استلام طلبك رقم " + no + " (نسخة تجريبية)")
+    };
+
+    $("#theme").onclick = () => {
+      const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+      r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("raff-theme", r.dataset.theme) } catch (e) { }
+    };
+    let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600) }
+    shelf(true); drawCart();
+  </script>
+</body>
+
+</html>
